@@ -1,0 +1,24 @@
+; Name: Malak Ahmed
+; Student ID: 2025000467
+; Section: 1
+; Question: Q3 - count even and odd numbers
+
+LDA 2500H
+MOV C,A
+LXI H,2501H
+MVI B,00H
+MVI D,00H
+AGAIN: MOV A,M
+ANI 01H
+JNZ ODD
+INR B
+JMP NEXT
+ODD: INR D
+NEXT: INX H
+DCR C
+JNZ AGAIN
+MOV A,B
+STA 2600H
+MOV A,D
+STA 2601H
+HLT
